@@ -1,0 +1,73 @@
+{
+  "scenario_id": "semantic_comm_three_uav_back_queue_tradeoff",
+  "description": "Semantic-communication selector demo: one task-front UAV can send B3_TUNED metadata to either a closer busy back UAV or a farther idle back UAV.",
+  "queue_residual_factor": 0.5,
+  "selected_uav_id": "uav_front_task",
+  "task": {
+    "task_id": "task_semantic_comm_001",
+    "position_m": [0.0, 0.0],
+    "altitude_m": 0.0,
+    "service_radius_m": 400.0,
+    "locality_penalty_ms_per_meter": 0.0
+  },
+  "edge": {
+    "edge_id": "semantic_comm_anchor",
+    "position_m": [0.0, 0.0],
+    "altitude_m": 0.0,
+    "receiver_device_id": "server_remote",
+    "receiver_load_profile": "idle",
+    "receiver_load_kind": "none"
+  },
+  "link_model": {
+    "environment_type": "suburban",
+    "carrier_freq_ghz": 2.4,
+    "reference_bandwidth_mhz": 20.0,
+    "tx_power_dbm": 23.0,
+    "noise_floor_dbm": -89.0,
+    "good_rate_threshold_mbps": 40.0,
+    "medium_rate_threshold_mbps": 10.0,
+    "good_rtt_threshold_ms": 30.0,
+    "medium_rtt_threshold_ms": 90.0,
+    "airborne_altitude_threshold_m": 30.0,
+    "a2a_base_los_probability": 0.95,
+    "a2a_nlos_excess_loss_db": 3.0
+  },
+  "uavs": [
+    {
+      "uav_id": "uav_front_task",
+      "sender_device_id": "orin_nx_10w",
+      "sender_load_profile": "idle",
+      "sender_load_kind": "none",
+      "position_m": [20.0, 0.0],
+      "altitude_m": 80.0,
+      "available_actions": [],
+      "occupancy_state": 0,
+      "occupancy_probs": {"0": 0.8, "1": 0.1, "2": 0.1},
+      "notes": "Front-side UAV that already ran local detection and may trigger proposal-rich collaboration."
+    },
+    {
+      "uav_id": "uav_back_close_busy",
+      "sender_device_id": "orin_nx_20w",
+      "sender_load_profile": "idle",
+      "sender_load_kind": "none",
+      "position_m": [80.0, 0.0],
+      "altitude_m": 80.0,
+      "available_actions": [],
+      "occupancy_state": 1,
+      "occupancy_probs": {"0": 0.2, "1": 0.7, "2": 0.1},
+      "notes": "Closer back-side UAV with a better A2A link but queued behind full YOLO work."
+    },
+    {
+      "uav_id": "uav_back_far_idle",
+      "sender_device_id": "orin_nx_maxn",
+      "sender_load_profile": "idle",
+      "sender_load_kind": "none",
+      "position_m": [260.0, 0.0],
+      "altitude_m": 80.0,
+      "available_actions": [],
+      "occupancy_state": 0,
+      "occupancy_probs": {"0": 0.8, "1": 0.1, "2": 0.1},
+      "notes": "Farther but idle back-side UAV."
+    }
+  ]
+}

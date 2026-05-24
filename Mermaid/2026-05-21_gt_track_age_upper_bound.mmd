@@ -1,0 +1,12 @@
+flowchart TD
+  A[Current bottleneck: ReID similarity and pseudo-temporal features fail guards] --> B[Hypothesis: true GT track state exposes association signal]
+  B --> C[Join promotion candidates with M3OT GT tracks by IoU >= 0.50]
+  C --> D[Build A/B/C/D logistic controls]
+  D --> E{C age-only passes multi-block guard and F1 gain?}
+  E -->|yes| F[Track-state continuity is useful without identity oracle]
+  E -->|no| G{D oracle association passes?}
+  G -->|yes| H[Association identity is useful, but age-only proxy is insufficient]
+  G -->|no| I[True track state cannot solve current promote/reject split]
+  F --> J[Record decision and consider tracker-facing integration]
+  H --> J
+  I --> J

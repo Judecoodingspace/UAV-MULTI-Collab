@@ -1,0 +1,30 @@
+# Python dependencies for uav-multi-collab.
+#
+# Target Python: 3.10+
+#
+# Notes:
+# - Jetson deployments should install the NVIDIA-provided PyTorch/torchvision
+#   wheels that match JetPack/CUDA first, then install the rest of this file.
+#   The validated Jetson stack in SETUP.md used torch 2.5.0a0 and torchvision
+#   0.20.0a0 on JetPack 6.2.
+# - On a regular x86 PC, install the torch/torchvision build appropriate for
+#   your CPU/CUDA from https://pytorch.org/get-started/locally/ before or with
+#   this file.
+# - Datasets, model weights, outputs, and TensorRT engines are intentionally
+#   not Python dependencies and are not tracked by Git.
+
+numpy>=1.23,<3
+opencv-python>=4.10.0.84
+Pillow>=10.0
+
+# Deep learning / detector stack.
+torch>=2.2
+torchvision>=0.17
+ultralytics==8.3.154
+
+# Test runner used by tests/.
+pytest>=8.0
+
+# Optional: only needed for experiments that explicitly use torchreid OSNet
+# checkpoints. Most current scripts use the local dependency-free OSNet wrapper.
+# torchreid

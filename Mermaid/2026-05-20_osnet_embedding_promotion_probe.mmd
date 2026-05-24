@@ -1,0 +1,12 @@
+flowchart TD
+  A[Current bottleneck: gem_proj reid_similarity AUC 0.63] --> B[Replace only ReID embedding with lightweight OSNet]
+  B --> C[Smoke AUC on frames 301-330]
+  C --> D{AUC >= 0.71 and delta >= +0.06?}
+  D -->|no| F[Reject OSNet path: backbone swap does not fix promote signal]
+  D -->|yes| E[Jetson latency smoke on cuda:0]
+  E --> G{p95 feature latency < 5ms/ROI?}
+  G -->|no| H[Reject for deployment despite better AUC]
+  G -->|yes| I[Run full candidate AUC on 1-600]
+  I --> J{Full AUC stable and no block collapse?}
+  J -->|yes| K[Accept OSNet embedding as next fusion candidate]
+  J -->|no| L[Reject: smoke gain does not transfer]

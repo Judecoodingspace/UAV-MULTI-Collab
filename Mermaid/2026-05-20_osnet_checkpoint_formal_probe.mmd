@@ -1,0 +1,12 @@
+flowchart TD
+  A[Isolated torchreid install] --> B[Load torchreid OSNet-x0.25 ImageNet checkpoint]
+  B --> C[Run 301-330 CUDA promote-label AUC smoke]
+  C --> D{AUC >= 0.71 and delta >= +0.06?}
+  D -->|no| E[Fail: OSNet smoke does not clear signal threshold]
+  D -->|yes| F[Check Jetson latency p95]
+  F --> G{all requested batch p95 < 5 ms/ROI?}
+  G -->|no| H[Fail: deployment latency guard missed]
+  G -->|yes| I[Run full 1-600 AUC/block validation]
+  I --> J{overall AUC >= 0.70 and block AUC >= 0.65?}
+  J -->|yes| K[Pass: OSNet enters fusion calibrator]
+  J -->|no| L[Fail: smoke gain does not transfer]

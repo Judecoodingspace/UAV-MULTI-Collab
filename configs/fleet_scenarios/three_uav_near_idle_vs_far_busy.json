@@ -1,0 +1,65 @@
+{
+  "scenario_id": "three_uav_near_idle_vs_far_busy",
+  "description": "Minimal multi-UAV skeleton: compare a far but strong/busy UAV against nearer weaker/idle UAVs for one task.",
+  "task": {
+    "task_id": "task_001",
+    "position_m": [0.0, 0.0],
+    "altitude_m": 0.0,
+    "service_radius_m": 180.0,
+    "locality_penalty_ms_per_meter": 0.5
+  },
+  "edge": {
+    "edge_id": "edge_server",
+    "position_m": [0.0, 180.0],
+    "altitude_m": 0.0,
+    "receiver_device_id": "server_remote",
+    "receiver_load_profile": "idle",
+    "receiver_load_kind": "none"
+  },
+  "link_model": {
+    "environment_type": "suburban",
+    "carrier_freq_ghz": 2.4,
+    "reference_bandwidth_mhz": 20.0,
+    "tx_power_dbm": 23.0,
+    "noise_floor_dbm": -89.0,
+    "good_rate_threshold_mbps": 40.0,
+    "medium_rate_threshold_mbps": 10.0,
+    "good_rtt_threshold_ms": 30.0,
+    "medium_rtt_threshold_ms": 90.0,
+    "airborne_altitude_threshold_m": 30.0,
+    "a2a_base_los_probability": 0.95,
+    "a2a_nlos_excess_loss_db": 3.0
+  },
+  "uavs": [
+    {
+      "uav_id": "uav_far_busy_strong",
+      "sender_device_id": "orin_nx_maxn",
+      "sender_load_profile": "medium",
+      "sender_load_kind": "split_prefix_p5",
+      "position_m": [110.0, 110.0],
+      "altitude_m": 80.0,
+      "available_actions": ["A0", "A2", "A3", "A4"],
+      "notes": "Strong platform but already carrying background compute load."
+    },
+    {
+      "uav_id": "uav_mid_balanced",
+      "sender_device_id": "orin_nx_20w",
+      "sender_load_profile": "idle",
+      "sender_load_kind": "none",
+      "position_m": [60.0, 85.0],
+      "altitude_m": 80.0,
+      "available_actions": ["A0", "A2", "A3", "A4"],
+      "notes": "Mid-range platform with no background load."
+    },
+    {
+      "uav_id": "uav_near_idle_weak",
+      "sender_device_id": "orin_nx_10w",
+      "sender_load_profile": "idle",
+      "sender_load_kind": "none",
+      "position_m": [18.0, 28.0],
+      "altitude_m": 80.0,
+      "available_actions": ["A0", "A2", "A3", "A4"],
+      "notes": "Closest UAV to the task, weaker compute, currently idle."
+    }
+  ]
+}
